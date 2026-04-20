@@ -1,0 +1,51 @@
+ID,Nederlandse naam,Woongebied,GPS,Ecosysteem,Diepte,Levensverwachting,Lengte cm,Wetenschappelijke beschrijving uiterlijk,Dieet,Giftig,Verdediging,Jaar ontdekt,Ontdekt door
+1,Blauwe draak,wereldwijde tropische oceaan,"32.6,-16.9 + -33.9,18.4 + -33.9,151.2",pelagisch,oppervlak,2,3,blauw zilver met cerata,neteldieren,ja,gifopslag,1777,Johann Reinhold Forster
+2,Grote zeehaas,Noord-Atlantisch en Middellandse Zee,"52.5,4.0 + 50.1,-5.3",zeegrasvelden,0-20 m,2,20,bruin zacht lichaam,algen,nee,inkt,1803,Georges Cuvier
+3,Californische zeehaas,Pacifische kust VS,"34.0,-120.0 + 24.0,-110.0",zeegrasvelden,0-15 m,2,60,groot roze-bruin lichaam,algen,nee,inkt,1863,Cooper
+4,Groene wierslak,Noord-Atlantisch,"53.0,3.0 + 48.5,-3.0",wierenvelden,0-10 m,1,2,groen bladachtig,algen,nee,camouflage,1804,Cuvier
+5,Gestreepte wierslak,Indo-Pacific,"12.0,122.0 + -18.0,147.0",koraalriffen,0-30 m,2,3,groen met strepen,algen,nee,camouflage,1856,Bergh
+6,Sargassum-naaktslak,Atlantisch,"30.0,-60.0 + 18.0,-66.0",drijvend zeewier,oppervlak,2,5,zeewierachtig lichaam,kleine kreeftjes,nee,camouflage,1847,Rang
+7,Spaanse danser,Indo-Pacific,"20.0,38.0 + -2.0,118.0",koraalriffen,5-50 m,3,40,rood golvend lichaam,sponzen,licht,waarschuwingskleur,1798,Rumphius
+8,Keizersnaaktslak,Indo-Pacific,"-1.0,120.0 + -18.0,147.0",rif,5-40 m,3,8,blauw-geel patroon,sponzen,ja,gif,1881,Bergh
+9,Zwartgele phyllidia,Indo-Pacific,"3.0,73.0 + -2.0,118.0",rif,5-30 m,3,5,zwart geel knobbels,sponzen,ja,gif,1890,Bergh
+10,Koningsmantel,Noord-Atlantisch,"55.0,-2.0 + 60.0,5.0",rotskusten,10-50 m,3,12,wit oranje mantel,sponzen,licht,chemische afweer,1828,Lamarck
+11,Zee-citroenslak,Noord-Atlantisch,"51.0,-2.0 + 52.5,4.0",rotskusten,10-60 m,3,12,geel ruw,sponzen,licht,afweergeur,1826,Philippi
+12,Gestreepte polycera,Noordzee,"54.0,3.0 + 50.0,-1.0",wierenvelden,0-20 m,1,2,wit zwart gestreept,bryozoa,nee,camouflage,1777,Gmelin
+13,Geelknobbel-naaktslak,Atlantisch,"38.0,-9.0 + 50.0,-1.0",rotskusten,0-30 m,3,3,oranje knobbels,bryozoa,nee,afschrikking,1818,Montagu
+14,Harlekijnnaaktslak,Indo-Pacific,"-15.0,145.0 + -5.0,120.0",rif,5-40 m,2,4,blauw oranje,sponzen,ja,gif,1990,Rudman
+15,Blauwbandnaaktslak,Indo-Pacific,"-8.0,115.0 + 10.0,120.0",rif,5-30 m,2,5,blauw wit,sponzen,ja,gif,1968,Eliot
+16,Clownnaaktslak,Indo-Pacific,"21.0,38.0 + -6.0,39.0",rif,5-40 m,3,6,fel gekleurd,sponzen,ja,waarschuwingskleur,1831,Ruppell & Leuckart
+17,Goudrandnaaktslak,Indo-Pacific,"-2.0,118.0 + 8.0,98.0",rif,5-30 m,3,5,wit gouden rand,sponzen,ja,gif,1828,Lamarck
+18,Purper flabellina,Middellandse Zee,"42.0,12.0 + 40.0,-3.0",rotskusten,0-40 m,1,4,paars cerata,hydroiden,nee,cnidocyten,1830,Risso
+19,Krohn's naaktslak,Middellandse Zee,"43.0,6.0 + 41.0,12.0",kustwater,10-100 m,3,3,roze paars,hydroiden,nee,cnidocyten,1861,Ørsted
+20,Rode aeolid,Atlantisch,"45.0,-8.0 + 50.0,-2.0",rotskusten,0-50 m,3,3,rood cerata,hydroiden,nee,gifopslag,1838,Forbes
+21,Grote wratslak,Indo-Pacific,"21.0,-157.0 + -5.0,120.0",rif,5-40 m,3,8,knobbelig bruin,sponzen,ja,chemische afweer,1928,Baba
+22,Spiegelnaaktslak,Middellandse Zee,"43.0,3.0 + 43.0,7.0",rotskusten,10-50 m,3,3,glanzend bruin,bryozoa,nee,camouflage,1830,Risso
+23,Puntige goniodoris,Noordzee,"56.0,3.0 + 52.0,-1.0",rotskusten,0-30 m,3,2,wit oranje,bryozoa,nee,afschrikking,1847,Forbes & Goodsir
+24,Franje-dendronotus,Noord-Atlantisch,"60.0,5.0 + 64.0,-22.0",kelpwouden,10-100 m,3,6,bruin franjes,hydroiden,nee,camouflage,1780,O. F. Müller
+25,Roze zeenaaktslak,Noord-Atlantisch,"51.0,-2.0 + 59.0,5.0",rotskusten,10-80 m,3,4,roze franje,hydroiden,nee,cnidocyten,1777,Gmelin
+26,Grote zee-engel,Arctisch,"75.0,-150.0 + 72.0,-40.0",pelagisch,oppervlak,1,5,transparant engelachtig,plankton,nee,bioluminescentie,1816,Phipps
+27,Zeevlinder,Arctisch,"78.0,-20.0 + 70.0,-150.0",pelagisch,oppervlak,1,2,transparant schelpje,plankton,nee,drijven,1767,Adams
+28,Blauwgeringde octopus-slak,Indo-Pacific,"9.0,125.0 + -3.0,118.0",rif,5-30 m,3,3,blauw geringd,sponzen,ja,gif,1929,Bergh
+29,Grote naaktslak,Atlantisch,"41.0,10.0 + 39.5,-0.5",rotskusten,10-60 m,3,10,bruin zacht,sponzen,nee,chemische afweer,1823,Cuvier
+30,Zwartgestreepte ceratosoma,Indo-Pacific,"-2.0,120.0 + 12.0,122.0",rif,5-40 m,3,6,wit zwart rand,sponzen,ja,gif,1824,Lamarck
+31,Gevlekte zeekoe-slak,Pacific,"36.0,-122.0 + 24.0,-110.0",rif,10-50 m,3,7,gevlekt bruin,sponzen,nee,camouflage,1864,Cooper
+32,Bruine armina,Middellandse Zee,"42.0,14.0 + 38.0,-9.0",zandbodem,10-200 m,3,8,bruin geribbeld,anemonen,nee,camouflage,1842,Risso
+33,Witte zeeslak,Noord-Atlantisch,"55.0,-2.0 + 60.0,5.0",diepzee,20-300 m,3,5,wit doorschijnend,hydroiden,nee,cnidocyten,1827,Cuvier
+34,Groene placida,Europa kust,"51.0,-2.0 + 52.0,4.0",wierenvelden,0-10 m,2,2,groen bladachtig,algen,nee,camouflage,1848,Leach
+35,Geelvlek-okenia,Atlantisch,"26.0,-80.0 + 18.0,-66.0",rotskusten,0-40 m,3,2,wit geel vlekken,bryozoa,nee,afschrikking,1864,Alder & Hancock
+36,Zeepaardjesnaaktslak,Indo-Pacific,"-23.0,151.0 + -2.0,118.0",rif,10-50 m,3,6,takjesvormig,koralen,nee,camouflage,1990,Rudman
+37,Reuzennaaktslak,Pacific,"37.0,-122.0 + 58.0,-150.0",zeegras,0-20 m,1,15,groot bruin,plankton,nee,inkt,1863,Cooper
+38,Blauwe glansnaaktslak,Indo-Pacific,"-2.0,118.0 + 10.0,122.0",rif,5-30 m,3,5,blauw glanzend,sponzen,ja,gif,1881,Bergh
+39,Zandnaaktslak,Pacific,"32.0,-117.0 + 24.0,-110.0",zandbodem,5-50 m,3,8,bruin gespikkeld,sponzen,nee,camouflage,1863,Cooper
+40,Noorse polycera,Noordzee,"62.0,-7.0 + 60.0,5.0",rotskusten,0-50 m,3,2,wit oranje,bryozoa,nee,afschrikking,1841,Sars
+41,Engelse onchidoris,Noordzee,"56.0,3.0 + 52.0,-1.0",rotskusten,0-30 m,3,3,grijs bruin,mosseldieren,nee,camouflage,1841,Johnston
+42,Stekelige onchidoris,Noord-Atlantisch,"60.0,5.0 + 64.0,-22.0",rotskusten,0-40 m,3,3,ruw bruin,mosseldieren,nee,camouflage,1842,Cuvier
+43,Gevlekte tenellia,Noordzee,"52.0,4.0 + 51.0,-1.0",rotskusten,0-20 m,1,1,wit vlekken,hydroiden,nee,cnidocyten,1874,Alder & Hancock
+44,Groene sacoglossan,Japan en Filipijnen,"26.0,127.0 + 10.0,122.0",algenvelden,0-10 m,2,1,groen bladachtig,algen,nee,fotosynthese,1902,Baba
+45,Schaapslak,Japan,"26.0,127.0 + 26.0,127.5",algenvelden,0-10 m,2,1,klein groen,algen,nee,camouflage,1993,Baba
+46,Roze chromodoris,Indo-Pacific,"-2.0,118.0 + 10.0,122.0",rif,5-40 m,3,4,roze wit,sponzen,ja,gif,1928,Bergh
+47,Blauwgele chromodoris,Indo-Pacific,"-3.0,118.0 + -15.0,145.0",rif,5-40 m,3,5,blauw geel,sponzen,ja,gif,1877,Pease
+48,Geelzwarte naaktslak,Indo-Pacific,"-2.0,118.0 + 3.0,73.0",rif,5-30 m,3,4,zwart geel,sponzen,ja,gif,1859,Bergh
+49,Zwarte phyllidiella,Indo-Pacific,"-2.0,118.0 + 8.0,98.0",rif,5-30 m,3,3,zwart knobbels,sponzen,ja,gif,1889,Bergh
+50,Blauwe glaucus,wereldwijde oceaan,"20.0,-150.0 + -25.0,80.0 + 30.0,-40.0",pelagisch,oppervlak,3,3,blauw zilver zwevend,neteldieren,ja,gifopslag,1777,Forster

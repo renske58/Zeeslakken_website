@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Over Datasets</title>
+    <link rel="stylesheet" href="../static/css/headerstyle.css">
+    <link rel="stylesheet" href="../static/css/datasets.css">
+</head>
+<body>
+<header>
+    <div class="navbar">
+      <div class="logo">Logo</div>
+
+      <nav>
+        <a href="over.html">Over zeeslakken</a>
+        <a href="map.html">Taxonomie search</a>
+        <a href="map.html">Spottings</a>
+        <a href="datasets.html">Over datasets</a>
+      </nav>
+    </div>
+  </header>
+<br>
+    <p>Voor dit project zijn twee datasets gebruikt die samen één compleet beeld geven van verschillende soorten
+        zeeslakken. <br>De eerste dataset bevat vooral de taxonomische informatie. Hierin staat hoe een zeeslak
+        wetenschappelijk wordt ingedeeld, zoals de stam, klasse, orde en familie. Ook bevat deze dataset de Nederlandse,
+        Engelse en Latijnse naam van elke soort. Deze gegevens zijn belangrijk omdat ze helpen om soorten overzichtelijk
+        te ordenen en om filters mogelijk te maken, bijvoorbeeld op familie of soortnaam.<br>De tweede dataset richt
+        zich meer op de biologische kenmerken en leefomgeving van de zeeslakken. In deze dataset staat onder andere waar
+        een soort voorkomt, in welk ecosysteem hij leeft, op welke diepte hij meestal wordt gevonden en wat hij eet. Ook
+        bevat deze dataset GPS-coördinaten, zodat de soorten op een wereldkaart weergegeven kunnen worden. Daarnaast
+        zijn er eigenschappen opgenomen zoals lengte, levensverwachting, verdedigingsmechanismen en of een soort giftig
+        is. In sommige gevallen is ook een foto of fotoverwijzing toegevoegd, zodat de soort visueel herkenbaar is.<br>
+        Hoewel beide datasets verschillende soorten informatie bevatten, horen ze duidelijk bij elkaar. Ze zijn namelijk
+        verbonden via een ID-nummer. Dit ID werkt als een unieke sleutel: elke soort heeft hetzelfde ID in beide
+        bestanden. Daardoor kan de website de gegevens uit beide datasets combineren. Zo kan bijvoorbeeld een gebruiker
+        op de kaart een stipje aanklikken en niet alleen de locatie zien, maar ook meteen de naam, taxonomie en
+        biologische informatie van de juiste zeeslak. Door de gegevens op te splitsen in een taxonomische en een
+        biologische dataset blijft de informatie overzichtelijk en logisch georganiseerd. Tegelijkertijd maakt de
+        koppeling via ID het mogelijk om alles samen te brengen tot één compleet systeem waarin soorten makkelijk te
+        vergelijken en te visualiseren zijn.</p>
+    <a href="home.html">Terug</a>
+
+    <main>
+    <div class="left-panel">
+                <div class="table-container">
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Woongebied</th>
+            <th>Ecosysteem</th>
+            <th>Diepte</th>
+            <th>Lengte (cm)</th>
+            <th>Dieet</th>
+            <th>Giftig</th>
+        </tr>
+        </thead>
+        <tbody>
+            {% for bio in bio_data%}
+            <tr>
+                <td>{{ bio.id }}</td>
+                <td>{{ bio.woongebied }}</td>
+                <td>{{ bio.ecosysteem }}</td>
+                <td>{{ bio.diepte }}</td>
+                <td>{{ bio.lengte_cm }}</td>
+                <td>{{ bio.dieet }}</td>
+                <td>{{ bio.giftig }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+        </div>
+        <div class="right-panel">
+                    <div class="table-container">
+                <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nederlands naam</th>
+            <th>Engelse naam</th>
+            <th>Latijnse naam</th>
+            <th>Stam</th>
+            <th>Klasse</th>
+            <th>Orde</th>
+            <th>Familie</th>
+            <th>Soort</th>
+            <th>Bio id</th>
+        </tr>
+        </thead>
+        <tbody>
+            {% for tax in tax_data%}
+            <tr>
+                <td>{{ tax.id }}</td>
+                <td>{{ tax.N_naam }}</td>
+                <td>{{ tax.E_naam }}</td>
+                <td>{{ tax.L_naam }}</td>
+                <td>{{ tax.stam }}</td>
+                <td>{{ tax.klasse }}</td>
+                <td>{{ tax.orde }}</td>
+                <td>{{ tax.familie }}</td>
+                <td>{{ tax.soort }}</td>
+
+            {% if tax.link_bio %}
+                <td>Ja (Bio ID: {{ tax.link_bio.id }})</td>
+            {% else %}
+                <td>Nee</td>
+            {% endif %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+        </div></div>
+    </main>
+</body>
+</html>

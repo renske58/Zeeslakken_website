@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zeeslakken spottings</title>
+    <link rel="stylesheet" href="../static/css/headerstyle.css">
+
+    <!-- Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Marker clustering -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css"/>
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+
+    <!-- Heatmap -->
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 10px;
+            margin: 0;
+            background: #eef;
+        }
+
+        #container {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+
+        #map {
+            flex: 3;
+            height: 100%;
+        }
+
+        #sidebar {
+            flex: 1;
+            background: #f7f7f7;
+            padding: 15px;
+            border-left: 2px solid #ddd;
+            overflow-y: auto;
+        }
+
+        input, button {
+            width: 95%;
+            padding: 8px;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        #autocompleteList {
+            border: 1px solid #ccc;
+            max-height: 150px;
+            overflow-y: auto;
+            position: relative;
+            background: white;
+            z-index: 9999;
+        }
+
+        #autocompleteList div {
+            padding: 6px;
+            cursor: pointer;
+        }
+
+        #autocompleteList div:hover {
+            background: #eee;
+        }
+
+        #legend {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background: white;
+            display: none;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Zeeslakken Spottings</h1>
+
+<div id="container">
+    <div id="map"></div>
+
+    <div id="sidebar">
+        <h2>Filters</h2>
+
+        <label>Naam</label>
+        <input type="text" id="nameFilter" placeholder="Zoek Nederlandse naam...">
+
+        <label>Taxonomie</label>
+        <input type="text" id="taxFilter" placeholder="Zoek stam / klasse / orde / familie...">
+        <div id="autocompleteList"></div>
+
+        <label>Diepte bereik:</label>
+            Min: <span id="depthMinValue">0</span> meter<br>
+            Max: <span id="depthMaxValue">1000</span> meter
+        <input type="range" id="depthMinFilter" min="0" max="1000" value="0">
+        <input type="range" id="depthMaxFilter" min="0" max="1000" value="1000">
+
+        <button id="habitatToggle">Habitat kleuren: AAN</button>
+        <button id="ecosystemToggle">Ecosysteem kleuren: AAN</button>
+        <button id="heatToggle">Heatmap: UIT</button>
+
+        <div id="legend">
+            <h3>Legenda Ecosysteem</h3>
+            <div id="legendItems"></div>
+        </div>
+
+        <br>
+        <a href="home.html">Terug</a>
+    </div>
+</div>
+
+<script>
+    // Map init
+    var map = L.map('map').setView([20, 0], 2);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    let allData = [];
+    let autocompleteValues = [];
+
+    let markers = L.markerClusterGroup();
+    let heatLayer = null;
+
+    let habitatColorOn = true;
+    let ecosystemColorOn = true;
+    let heatOn = false;
+
+    document.getElementById("depthMinFilter").addEventListener("input", function () {
+        let minVal = parseInt(this.value);
+        let maxVal = parseInt(document.getElementById("depthMaxFilter").value);
+
+        if (minVal > maxVal) {
+            document.getElementById("depthMaxFilter").value = minVal;
+            maxVal = minVal;
+        }
+
+        document.getElementById("depthMinValue").innerText = minVal;
+        document.getElementById("depthMaxValue").innerText = maxVal;
+
+        updateMarkers();
+    });
+
+    document.getElementById("depthMaxFilter").addEventListener("input", function () {
+        let maxVal = parseInt(this.value);
+            let minVal = parseInt(document.getElementById("depthMinFilter").value);
+
+            if (maxVal < minVal) {
+                document.getElementById("depthMinFilter").value = maxVal;
+                minVal = maxVal;
+            }
+
+            document.getElementById("depthMinValue").innerText = minVal;
+            document.getElementById("depthMaxValue").innerText = maxVal;
+
+            updateMarkers();
+        });
+
+        fetch('/api/zeeslakken/')
+        .then(res => res.json())
+        .then(data => {
+            allData = data;
+            buildAutocompleteValues();
+            updateMarkers();
+        });
+
+    function buildAutocompleteValues() {
+        let set = new Set();
+
+        allData.forEach(d => {
+            if (d.stam) set.add(d.stam);
+            if (d.klasse) set.add(d.klasse);
+            if (d.orde) set.add(d.orde);
+            if (d.familie) set.add(d.familie);
+            if (d.species) set.add(d.species);
+        });
+
+        autocompleteValues = [...set];
+    }
+
+    function showAutocomplete(value) {
+        let listDiv = document.getElementById('autocompleteList');
+        listDiv.innerHTML = '';
+
+        if (!value) return;
+
+        let filtered = autocompleteValues.filter(t =>
+            t.toLowerCase().includes(value.toLowerCase())
+        );
+
+        filtered.slice(0, 10).forEach(t => {
+            let div = document.createElement('div');
+            div.textContent = t;
+
+            div.onclick = () => {
+                document.getElementById('taxFilter').value = t;
+                listDiv.innerHTML = '';
+                updateMarkers();
+            };
+
+            listDiv.appendChild(div);
+        });
+    }
+
+    function getEcosystemColor(ecosystemName) {
+        if (!ecosystemName) return ecosystemColors["unknown"];
+            let eco = ecosystemName.toLowerCase().trim();
+            if (eco.includes("rif")) return "red";
+            if (eco.includes("zeegras")) return "green";
+            if (eco.includes("rots")) return "blue";
+            if (eco.includes("zand")) return "orange";
+            if (eco.includes("pelagisch")) return "cyan";
+            if (eco.includes("kelp")) return "teal";
+            if (eco.includes("oceaan")) return "cyan";
+            if (eco.includes("velden")) return "purple";
+            if (eco.includes("diep")) return "black";
+            if (eco.includes("water")) return "dark blue";
+            if (eco.includes("zeewier")) return "dark green";
+        return ecosystemColors["unknown"];
+    }
+
+    function createColoredMarker(lat, lon, color) {
+        let icon = L.divIcon({
+            className: "",
+            html: `<div style="
+                background:${color};
+                width:14px;
+                height:14px;
+                border-radius:50%;
+                border:2px solid black;
+            "></div>`,
+            iconSize: [14, 14]
+        });
+
+        return L.marker([lat, lon], {icon: icon});
+    }
+
+    function updateLegend() {
+        let legend = document.getElementById("legend");
+        let legendItems = document.getElementById("legendItems");
+
+        if (!ecosystemColorOn) {
+            legend.style.display = "none";
+            return;
+        }
+
+        legend.style.display = "block";
+        legendItems.innerHTML = "";
+
+        // unieke ecosystemen ophalen uit data
+        let ecoSet = new Set();
+        allData.forEach(d => {
+            if (d.ecosystem) ecoSet.add(d.ecosystem.toLowerCase().trim());
+        });
+
+        if (ecoSet.size === 0) {
+            ecoSet.add("unknown");
+        }
+
+        ecoSet.forEach(eco => {
+            let color = getEcosystemColor(eco);
+
+            let item = document.createElement("div");
+            item.className = "legend-item";
+
+            item.innerHTML = `
+                <div class="legend-color" style="background:${color};"></div>
+                <span>${eco}</span>
+            `;
+
+            legendItems.appendChild(item);
+        });
+    }
+
+    function updateMarkers() {
+        markers.clearLayers();
+        let heatPoints = [];
+
+        let nameVal = document.getElementById('nameFilter').value.toLowerCase();
+        let taxVal = document.getElementById('taxFilter').value.toLowerCase();
+        let depthMinSelected = parseFloat(document.getElementById("depthMinFilter").value);
+        let depthMaxSelected = parseFloat(document.getElementById("depthMaxFilter").value);
+
+        allData.forEach(d => {
+
+            if (!d.lat || !d.lon) return;
+
+            // Naam filter
+            if (nameVal && !d.name.toLowerCase().includes(nameVal)) return;
+
+            // Taxonomie filter
+            if (taxVal) {
+                let combined = `${d.stam} ${d.klasse} ${d.orde} ${d.familie} ${d.species}`.toLowerCase();
+                if (!combined.includes(taxVal)) return;
+            }
+            // Diepte filter
+            if (d.depth_min !== null && d.depth_max !== null) {
+                let dMin = parseFloat(d.depth_min);
+                let dMax = parseFloat(d.depth_max);
+                if (dMax < depthMinSelected || dMin > depthMaxSelected) return;
+            }
+
+            let depthText = "Onbekend";
+
+                if (d.depth_min !== null && d.depth_max !== null) {
+                    if (d.depth_min === d.depth_max) {
+                        depthText = `${d.depth_min} m`;
+                    } else {
+                        depthText = `${d.depth_min} - ${d.depth_max} m`;
+                    }
+                }
+
+            let popupText = `
+                <b>${d.name}</b><br>
+                Soort: ${d.species}<br>
+                Familie: ${d.familie}<br>
+                Orde: ${d.orde}<br>
+                Klasse: ${d.klasse}<br>
+                Stam: ${d.stam}<br><br>
+
+                Diepte: ${depthText}<br>
+                Habitat: ${d.habitat}<br>
+                Ecosysteem: ${d.ecosystem}<br>
+                Dieet: ${d.diet}<br>
+                Giftig: ${d.toxic ? "Ja" : "Nee"}<br>
+                Lengte: ${d.length_cm} cm
+            `;
+            //
+            // if (d.photo) {
+            //     popupText += `<br><br><img src="${d.photo}" width="150" loading="lazy" style="border-radius:8px;">`;
+            // }
+
+            // Kleur bepalen
+            let marker;
+            if (ecosystemColorOn) {
+                let color = getEcosystemColor(d.ecosystem);
+                marker = createColoredMarker(d.lat, d.lon, color);
+            } else {
+                marker = L.marker([d.lat, d.lon]);
+            }
+
+            marker.bindPopup(popupText);
+
+            markers.addLayer(marker);
+            heatPoints.push([d.lat, d.lon, 1]);
+        });
+
+        map.addLayer(markers);
+
+        if (heatLayer) map.removeLayer(heatLayer);
+
+        if (heatOn) {
+            heatLayer = L.heatLayer(heatPoints, {radius: 25});
+            map.addLayer(heatLayer);
+        }
+
+        updateLegend();
+    }
+
+    // Event listeners
+    document.getElementById('nameFilter').addEventListener('input', updateMarkers);
+
+    document.getElementById('taxFilter').addEventListener('input', function () {
+        showAutocomplete(this.value);
+        updateMarkers();
+    });
+
+    document.getElementById('habitatToggle').addEventListener('click', function () {
+        habitatColorOn = !habitatColorOn;
+        this.innerText = habitatColorOn ? "Habitat kleuren: AAN" : "Habitat kleuren: UIT";
+        updateMarkers();
+    });
+
+    document.getElementById('ecosystemToggle').addEventListener('click', function () {
+        ecosystemColorOn = !ecosystemColorOn;
+        this.innerText = ecosystemColorOn ? "Ecosysteem kleuren: AAN" : "Ecosysteem kleuren: UIT";
+        updateMarkers();
+    });
+
+    document.getElementById('heatToggle').addEventListener('click', function () {
+        heatOn = !heatOn;
+        this.innerText = heatOn ? "Heatmap: AAN" : "Heatmap: UIT";
+        updateMarkers();
+    });
+
+    // Klik buiten autocomplete -> sluiten
+    document.addEventListener('click', function (e) {
+        if (e.target.id !== "taxFilter") {
+            document.getElementById('autocompleteList').innerHTML = '';
+        }
+    });
+</script>
+
+</body>
+</html>
